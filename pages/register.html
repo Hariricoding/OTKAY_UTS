@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Register - DamyaniStore</title>
+  </head>
+  <body class="bg-gray-100 h-screen flex items-center justify-center">
+    <div class="bg-white p-8 rounded-lg shadow-md w-96">
+      <h2 class="text-2xl font-bold mb-6 text-center">Daftar Akun</h2>
+      <form id="register-form" class="space-y-4">
+        <input
+          type="text"
+          id="reg-name"
+          placeholder="Nama Lengkap"
+          class="w-full p-2 border rounded"
+          required
+        />
+        <input
+          type="email"
+          id="reg-email"
+          placeholder="Email"
+          class="w-full p-2 border rounded"
+          required
+        />
+        <input
+          type="password"
+          id="reg-pass"
+          placeholder="Password (Min 6 Karakter)"
+          class="w-full p-2 border rounded"
+          required
+        />
+        <button
+          type="submit"
+          class="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700"
+        >
+          Daftar
+        </button>
+      </form>
+      <p class="mt-4 text-center text-sm">
+        Sudah punya akun? <a href="login.html" class="text-blue-600">Login</a>
+      </p>
+    </div>
+
+    <script type="module">
+      import { register } from "../js/auth.js";
+      document
+        .getElementById("register-form")
+        .addEventListener("submit", (e) => {
+          e.preventDefault();
+          register(
+            document.getElementById("reg-name").value,
+            document.getElementById("reg-email").value,
+            document.getElementById("reg-pass").value,
+          );
+        });
+    </script>
+  </body>
+</html>
