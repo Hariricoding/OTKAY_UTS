@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DamayaniStore | Luxury Collection</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+      :root {
+        --navy: #0f172a;
+        --royal: #1e3a8a;
+        --bright-blue: #3b82f6;
+        --luxury-gradient: linear-gradient(
+          135deg,
+          #0f172a 0%,
+          #1e3a8a 50%,
+          #3b82f6 100%
+        );
+        --white: #ffffff;
+        --gray-light: #f8fafc;
+        --transition: all 0.3s ease;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+      }
+      body {
+        background-color: var(--navy);
+        color: var(--white);
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+      .hidden {
+        display: none !important;
+      }
+
+      /* --- LANDING PAGE STYLE --- */
+      .landing-container {
+        display: flex;
+        min-height: 100vh;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 8%;
+        background: black;
+      }
+
+      .landing-text {
+        flex: 1;
+        max-width: 500px;
+      }
+      .landing-text h1 {
+        font-size: 4rem;
+        line-height: 1.1;
+        margin-bottom: 1.5rem;
+        font-weight: 700;
+      }
+      .landing-text p {
+        color: #94a3b8;
+        font-size: 1.1rem;
+        margin-bottom: 2.5rem;
+      }
+
+      .landing-image {
+        flex: 1;
+        display: flex;
+        justify-content: flex-end;
+      }
+      .landing-image img {
+        width: 85%;
+        border-radius: 30px;
+        object-fit: cover;
+      }
+
+      .btn-group {
+        display: flex;
+        gap: 15px;
+      }
+      .btn-main {
+        padding: 12px 30px;
+        border-radius: 50px;
+        border: none;
+        font-weight: 600;
+        cursor: pointer;
+        transition: var(--transition);
+      }
+      .btn-primary {
+        background: var(--white);
+        color: var(--navy);
+      }
+      .btn-outline {
+        background: transparent;
+        color: var(--white);
+        border: 1px solid #334155;
+      }
+      .btn-main:hover {
+        transform: translateY(-3px);
+        opacity: 0.9;
+      }
+
+      /* --- AUTH MODAL --- */
+      .auth-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.8);
+        display: none;
+        justify-content: center;
+        align-items: center;
+        z-index: 3000;
+      }
+      .auth-card {
+        background: var(--white);
+        color: var(--navy);
+        padding: 40px;
+        border-radius: 20px;
+        width: 100%;
+        max-width: 400px;
+        position: relative;
+      }
+      .auth-card h2 {
+        margin-bottom: 20px;
+        text-align: center;
+      }
+      .auth-card input {
+        width: 100%;
+        padding: 12px;
+        margin-bottom: 15px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        outline: none;
+      }
+      .btn-auth {
+        width: 100%;
+        background: var(--luxury-gradient);
+        color: white;
+        border: none;
+        padding: 12px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+      }
+
+      /* --- DASHBOARD STYLE --- */
+      .dashboard {
+        background: var(--gray-light);
+        color: var(--navy);
+        min-height: 100vh;
+      }
+      nav {
+        background: var(--luxury-gradient);
+        padding: 1rem 5%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+      }
+      .logo {
+        color: var(--white);
+        font-size: 1.5rem;
+        font-weight: 700;
+        text-decoration: none;
+      }
+      .logo span {
+        color: var(--bright-blue);
+      }
+      .nav-menu {
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+      }
+      .nav-link {
+        color: rgba(255, 255, 255, 0.8);
+        text-decoration: none;
+        font-size: 0.9rem;
+        cursor: pointer;
+      }
+      .cart-icon {
+        position: relative;
+        color: var(--white);
+        cursor: pointer;
+      }
+      .cart-badge {
+        position: absolute;
+        top: -8px;
+        right: -10px;
+        background: #ef4444;
+        color: white;
+        font-size: 0.7rem;
+        padding: 2px 6px;
+        border-radius: 50%;
+      }
+
+      /* Grid Produk */
+      .container {
+        max-width: 1200px;
+        margin: 2rem auto;
+        padding: 0 5%;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+      }
+      .card {
+        background: white;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+      }
+      .card img {
+        width: 100%;
+        height: 250px;
+        object-fit: cover;
+      }
+      .card-body {
+        padding: 20px;
+      }
+      .price {
+        font-weight: 700;
+        color: var(--royal);
+        font-size: 1.2rem;
+      }
+      .btn-buy {
+        background: var(--luxury-gradient);
+        color: white;
+        border: none;
+        width: 100%;
+        padding: 10px;
+        border-radius: 10px;
+        margin-top: 10px;
+        cursor: pointer;
+      }
+
+      @media (max-width: 768px) {
+        .landing-container {
+          flex-direction: column;
+          text-align: center;
+          padding-top: 5rem;
+        }
+        .landing-image {
+          display: none;
+        }
+        .landing-text h1 {
+          font-size: 2.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="landing-page">
+      <div class="landing-container">
+        <div class="landing-text">
+          <p
+            style="
+              color: #64748b;
+              text-transform: uppercase;
+              letter-spacing: 2px;
+              font-weight: 600;
+              font-size: 0.8rem;
+              margin-bottom: 10px;
+            "
+          >
+            New Collection 2026
+          </p>
+          <h1>Elevate Your Lifestyle.</h1>
+          <p>
+            Temukan koleksi parfum premium dan aksesoris mewah yang dikurasi
+            khusus untuk estetika modern Anda.
+          </p>
+          <div class="btn-group">
+            <button class="btn-main btn-primary" onclick="showAuth('login')">
+              Shop Collection &rarr;
+            </button>
+            <button class="btn-main btn-outline" onclick="showAuth('signup')">
+              Sign Up
+            </button>
+          </div>
+        </div>
+        <div class="landing-image">
+          <img
+            src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&q=80&w=1000"
+            alt="Luxury Preview"
+          />
+        </div>
+      </div>
+    </div>
+
+    <div id="auth-modal" class="auth-overlay">
+      <div class="auth-card">
+        <h2 id="auth-title">Login</h2>
+        <input type="text" id="auth-user" placeholder="Username" />
+        <input type="password" placeholder="Password" />
+        <button class="btn-auth" onclick="handleAuth()">Konfirmasi</button>
+        <p
+          style="
+            text-align: center;
+            margin-top: 15px;
+            font-size: 0.8rem;
+            color: #64748b;
+            cursor: pointer;
+          "
+          onclick="closeAuth()"
+        >
+          Batal
+        </p>
+      </div>
+    </div>
+
+    <div id="dashboard" class="dashboard hidden">
+      <nav>
+        <a href="#" class="logo">Damayani<span>Store</span></a>
+        <div class="nav-menu">
+          <a class="nav-link">Home</a>
+          <div class="cart-icon" onclick="alert('Keranjang Anda kosong')">
+            <i data-lucide="shopping-bag"></i>
+            <span id="cart-count" class="cart-badge">0</span>
+          </div>
+          <span class="nav-link"
+            >Halo, <strong id="display-name">User</strong></span
+          >
+          <a
+            class="nav-link"
+            style="color: #ef4444; font-weight: bold"
+            onclick="handleLogout()"
+            >Logout</a
+          >
+        </div>
+      </nav>
+
+      <div class="container">
+        <h2 style="margin-bottom: 2rem">Luxury Products</h2>
+        <div class="grid" id="product-grid"></div>
+      </div>
+    </div>
+
+    <script>
+      lucide.createIcons();
+
+      const products = [
+        {
+          id: 1,
+          name: "Blue de Chance Parfum",
+          price: 150000,
+          img: "https://images.unsplash.com/photo-1541643600914-78b084683601?w=500",
+        },
+        {
+          id: 2,
+          name: "Floral Bloom Mist",
+          price: 85000,
+          img: "https://images.unsplash.com/photo-1594035910387-fea47794261f?w=500",
+        },
+        {
+          id: 3,
+          name: "Leather Card Holder",
+          price: 45000,
+          img: "https://images.unsplash.com/photo-1627123424574-724758594e93?w=500",
+        },
+      ];
+
+      function showAuth(type) {
+        document.getElementById("auth-title").innerText =
+          type === "login" ? "Login ke DamayaniStore" : "Daftar Akun Baru";
+        document.getElementById("auth-modal").style.display = "flex";
+      }
+
+      function closeAuth() {
+        document.getElementById("auth-modal").style.display = "none";
+      }
+
+      function handleAuth() {
+        const user = document.getElementById("auth-user").value;
+        if (!user) return alert("Silakan masukkan username");
+
+        alert("Berhasil masuk!");
+        document.getElementById("display-name").innerText = user;
+        document.getElementById("landing-page").classList.add("hidden");
+        document.getElementById("auth-modal").style.display = "none";
+        document.getElementById("dashboard").classList.remove("hidden");
+        renderProducts();
+      }
+
+      function renderProducts() {
+        const grid = document.getElementById("product-grid");
+        grid.innerHTML = products
+          .map(
+            (p) => `
+                <div class="card">
+                    <img src="${p.img}">
+                    <div class="card-body">
+                        <h3>${p.name}</h3>
+                        <p class="price">Rp ${p.price.toLocaleString("id-ID")}</p>
+                        <button class="btn-buy" onclick="alert('Ditambahkan ke keranjang')">Tambah ke Keranjang</button>
+                    </div>
+                </div>
+            `,
+          )
+          .join("");
+      }
+
+      function handleLogout() {
+        if (confirm("Yakin ingin logout?")) {
+          location.reload(); // Reset ke halaman awal
+        }
+      }
+    </script>
+  </body>
+</html>

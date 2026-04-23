@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1713800001,
+    "name": "Blue de Chance Parfum",
+    "price": 150000,
+    "category": "parfum",
+    "image": "https://images.unsplash.com/photo-1541643600914-78b084683601?w=500",
+    "description": "Wangi maskulin yang segar dan tahan lama hingga 12 jam."
+  },
+  {
+    "id": 1713800002,
+    "name": "Floral Bloom Mist",
+    "price": 85000,
+    "category": "parfum",
+    "image": "https://images.unsplash.com/photo-1594035910387-fea47794261f?w=500",
+    "description": "Sentuhan bunga mawar dan melati yang menenangkan."
+  },
+  {
+    "id": 1713800003,
+    "name": "Leather Card Holder",
+    "price": 45000,
+    "category": "aksesoris",
+    "image": "https://images.unsplash.com/photo-1627123424574-724758594e93?w=500",
+    "description": "Dompet kartu kulit sintetis premium dengan 6 slot."
+  }
+]

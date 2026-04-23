@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Checkout - DamyaniStore</title>
+  </head>
+  <body class="bg-gray-100 py-10">
+    <div class="max-w-lg mx-auto bg-white p-8 rounded-lg shadow-md">
+      <h2 class="text-2xl font-bold mb-6 text-blue-600 text-center">
+        Form Pengiriman
+      </h2>
+      <form id="checkout-form" class="space-y-4">
+        <input
+          type="text"
+          id="cust-name"
+          placeholder="Nama Lengkap"
+          class="w-full p-2 border rounded"
+          required
+        />
+        <textarea
+          id="cust-address"
+          placeholder="Alamat Lengkap"
+          class="w-full p-2 border rounded"
+          required
+        ></textarea>
+        <input
+          type="tel"
+          id="cust-phone"
+          placeholder="Nomor HP"
+          class="w-full p-2 border rounded"
+          required
+        />
+        <div
+          id="checkout-total"
+          class="text-lg font-bold py-2 border-t mt-4 text-right"
+        >
+          Total: Rp 0
+        </div>
+        <button
+          type="submit"
+          class="w-full bg-green-600 text-white py-3 rounded font-bold hover:bg-green-700"
+        >
+          Konfirmasi Pembayaran
+        </button>
+      </form>
+    </div>
+
+    <script type="module">
+      import { getStorage, setStorage } from "../js/utils.js";
+
+      const cart = getStorage("cart");
+      const total = cart.reduce(
+        (sum, item) => sum + item.price * item.quantity,
+        0,
+      );
+      document.getElementById("checkout-total").innerText =
+        `Total: Rp ${total.toLocaleString("id-ID")}`;
+
+      document
+        .getElementById("checkout-form")
+        .addEventListener("submit", (e) => {
+          e.preventDefault();
+
+          const orders = getStorage("orders");
+          const newOrder = {
+            id: "TRX-" + Date.now(), // Generate ID unik
+            date: new Date().toLocaleString(),
+            customer: {
+              name: document.getElementById("cust-name").value,
+              address: document.getElementById("cust-address").value,
+              phone: document.getElementById("cust-phone").value,
+            },
+            items: cart,
+            total: total,
+          };
+
+          orders.push(newOrder);
+          setStorage("orders", orders);
+          localStorage.removeItem("cart"); // Kosongkan keranjang setelah checkout
+
+          alert("Transaksi Berhasil! ID: " + newOrder.id);
+          window.location.href = "orders.html";
+        });
+    </script>
+  </body>
+</html>
